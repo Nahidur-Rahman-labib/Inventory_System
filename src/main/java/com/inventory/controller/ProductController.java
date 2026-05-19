@@ -3,6 +3,7 @@ package com.inventory.controller;
 import com.inventory.entity.Product;
 import com.inventory.service.ProductService;
 
+import com.inventory.util.DashboardResponse;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -58,5 +59,11 @@ public class ProductController {
     @Path("/{id}")
     public void delete(@PathParam("id") Long id) {
         service.deleteProduct(id);
+    }
+
+    @GET
+    @Path("/dashboard")
+    public DashboardResponse getDashboard() {
+        return service.getDashboardData();
     }
 }

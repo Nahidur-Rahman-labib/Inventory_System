@@ -20,10 +20,8 @@ public class ProductRepository {
     }
 
     public List<Product> findAll() {
-        return em.createQuery(
-                "SELECT p FROM Product p",
-                Product.class
-        ).getResultList();
+        return em.createQuery("SELECT p FROM Product p",
+                Product.class).getResultList();
     }
 
     public Product findById(Long id) {

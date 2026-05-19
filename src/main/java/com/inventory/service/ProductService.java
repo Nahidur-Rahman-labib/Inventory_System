@@ -2,7 +2,7 @@ package com.inventory.service;
 
 import com.inventory.entity.Product;
 import com.inventory.repository.ProductRepository;
-
+import com.inventory.util.DashboardResponse;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
@@ -73,5 +73,23 @@ public class ProductService {
 
     public Long countProducts() {
         return (long) repository.findAll().size();
+    }
+
+    //GET -- DASHBOARD
+    public DashboardResponse getDashboardData() {
+
+        DashboardResponse response =
+                new DashboardResponse();
+
+        response.setTotalProducts(
+                countProducts());
+
+        response.setExpiredProducts(
+                getExpiredProducts().size());
+
+        response.setLowStockProducts(
+                getLowStockProducts().size());
+
+        return response;
     }
 }
