@@ -1,7 +1,7 @@
 package com.inventory.repository;
 
 import com.inventory.entity.Product;
-
+import java.time.LocalDate;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -39,5 +39,35 @@ public class ProductRepository {
         if (product != null) {
             em.remove(product);
         }
+    }
+
+    public List<Product> getExpiredProducts() {
+
+        return em.createQuery(
+                "SELECT p FROM Product p " +
+                        "WHERE p.expiryDate < CURRENT_DATE",
+                Product.class
+        ).getResultList();
+    }
+
+    public List<Product> getLowStockProducts() {
+
+        return em.createQuery(
+                "SELECT p FROM Product p " +
+                        "WHERE p.quantity < p.minimumStock",
+                Product.class
+        ).getResultList();
+    }
+
+    public List<Product> getExpiringProducts(LocalDate nextWeek) {
+
+        return em.createQuery(
+                        "SELECT p FROM Product p " +
+                                "WHERE p.expiryDate <= :nextWeek " +
+                                "AND p.expiryDate >= CURRENT_DATE",
+                        Product.class
+                )
+                .setParameter("nextWeek", nextWeek)
+                .getResultList();
     }
 }

@@ -49,26 +49,20 @@ public class ProductService {
     // BUSINESS LOGIC
 
     public List<Product> getExpiredProducts() {
-
-        return repository.findAll().stream().filter(product ->
-                        product.getExpiryDate().isBefore(LocalDate.now())).toList();
+        return repository.getExpiredProducts();
     }
 
     public List<Product> getExpiringProducts() {
 
-        LocalDate nextWeek = LocalDate.now().plusDays(7);
+        LocalDate nextWeek =
+                LocalDate.now().plusDays(7);
 
-        return repository.findAll()
-                .stream().filter(product ->
-                        !product.getExpiryDate().isBefore(LocalDate.now())
-                                &&
-                                !product.getExpiryDate().isAfter(nextWeek)).toList();
+        return repository.getExpiringProducts(nextWeek);
     }
 
-    public List<Product> getLowStockProducts() {
 
-        return repository.findAll().stream().filter(product ->
-                        product.getQuantity() < product.getMinimumStock()).toList();
+    public List<Product> getLowStockProducts() {
+        return repository.getLowStockProducts();
     }
 
     public Long countProducts() {

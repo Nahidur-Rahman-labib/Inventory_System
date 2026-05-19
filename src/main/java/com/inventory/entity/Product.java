@@ -13,6 +13,7 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Name will never take null value and length 100 max
     @Column(nullable = false, length = 100)
     private String name;
 
