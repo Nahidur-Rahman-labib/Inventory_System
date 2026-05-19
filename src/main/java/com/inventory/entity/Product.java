@@ -13,21 +13,25 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 100)
     private String name;
 
+    @Column(nullable = false)
     private Integer quantity;
 
-    @Column(name = "minimum_stock")
+    @Column(name = "minimum_stock", nullable = false)
     private Integer minimumStock;
 
-    @Column(name = "expiry_date")
+    @Column(name = "expiry_date", nullable = false)
     private LocalDate expiryDate;
 
-    @Column(name = "created_at")
+    @Column(name = "created_at",
+            nullable = false,
+            updatable = false)
     private LocalDateTime createdAt;
 
     @PrePersist
-    public void prePersist() {
+    public void onCreate() {
         createdAt = LocalDateTime.now();
     }
 
@@ -78,6 +82,6 @@ public class Product {
     public void setExpiryDate(LocalDate expiryDate) {
         this.expiryDate = expiryDate;
     }
-    
+
 }
 
